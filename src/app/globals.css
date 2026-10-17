@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brown: #623e2a;
+  --color-brown-deep: #4e3020;
+  --color-sand: #dfc9b7;
+  --color-cream: #f4f1ed;
+  --color-linen: #efebe5;
+  --color-ink: #161616;
+  --color-gold: #d9b650;
+  --color-gold-deep: #91713c;
+  --color-navy: #304254;
+
+  --font-display: var(--font-catchy), Georgia, serif;
+  --font-sans: var(--font-coco), "Century Gothic", system-ui, sans-serif;
+  --font-script: var(--font-gistesy), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Closing band + footer together fill exactly one screen below the sticky header. */
+:root {
+  --header-h: 4rem;
+  --cta-h: 9rem;
+}
+
+@media (min-width: 768px) {
+  body:has(.cta-band) .site-footer {
+    min-height: calc(100svh - var(--header-h) - var(--cta-h));
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Catchy Mager's standard ligatures swap "on", "om", "or"… for ornamented
+   glyphs that read as typos in headings. Opt back in with .ornate. */
+.font-display {
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
+}
+.font-display.ornate {
+  font-variant-ligatures: normal;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
+}
+
+/* Recolourable mask icons built from the original SVG assets */
+.mask-icon {
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coconut Retreats Lembongan
 
-## Getting Started
+A Next.js rebuild of [coconutretreatslembongan.com](https://coconutretreatslembongan.com). It uses the original photography, palette and typefaces from the Canva site.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route           | File                               |
+| --------------- | ---------------------------------- |
+| `/`             | `src/app/page.tsx`                 |
+| `/retreats`     | `src/app/retreats/page.tsx`        |
+| `/getting-here` | `src/app/getting-here/page.tsx`    |
+| `/contact`      | `src/app/contact/page.tsx`         |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Copy, prices, packages, testimonials and links:** `src/content/site.ts`. Edit this file to update content.
+- **Shared UI:**
+  - `src/components/ui.tsx`: `Section`, `SectionTitle`, `Button`
+  - `src/components/blocks.tsx`: hero, package cards, testimonials, CTA band
+- **Theme tokens** (brown `#623e2a`, sand `#dfc9b7`, cream `#f4f1ed`, gold, navy): `src/app/globals.css`
+- **Spacing:** every section uses the same `py-12 md:py-16` from `Section`. Don't add margins between sections.
 
-## Learn More
+## Fonts
 
-To learn more about Next.js, take a look at the following resources:
+The original typefaces are self-hosted from `src/fonts/` through `next/font/local` (`src/app/fonts.ts`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Font         | Used for             |
+| ------------ | -------------------- |
+| Catchy Mager | Display headings     |
+| Coco Gothic  | Body and UI text     |
+| Poppins      | Lists and quotes     |
+| Brendon      | Location tag         |
+| Gistesy      | Script in the logo   |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> **Licensing:** Catchy Mager, Coco Gothic, Gistesy and Brendon came with the Canva Pro design. Self-hosting them outside Canva may need a separate desktop/web licence from each foundry, so check before going live. Poppins is open source (OFL).
 
-## Deploy on Vercel
+## Assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Photos:** `public/images/`, taken from the live site at their highest available resolution.
+- **Icons:** `public/icons/`, the original SVGs. They are recoloured with CSS masks through `MaskIcon`.
